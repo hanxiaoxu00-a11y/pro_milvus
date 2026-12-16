@@ -1,0 +1,16 @@
+# import os
+
+# # 必须在 import FlagEmbedding 之前设置
+# os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+# os.environ["HF_HUB_DISABLE_XET"] = "1"
+
+# from huggingface_hub import snapshot_download
+
+# model_dir = snapshot_download(
+#     repo_id="BAAI/bge-reranker-large",
+#     cache_dir="./models"
+# )
+# print("模型已下载到：", model_dir)
+
+# 手动把模型架构剪切到默认c盘存放地或者d盘你知道的地方
+# 手动把03_retrieval_methods/models 文件夹删除

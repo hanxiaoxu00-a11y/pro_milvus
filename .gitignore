@@ -1,0 +1,29 @@
+# 模型和权重
+models/
+*.safetensors
+*.bin
+*.onnx
+*.onnx_data
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# 环境变量和密钥
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+
+# 日志和临时文件
+*.log
+*.tmp
+
+# 打包元数据
+*.egg-info/
