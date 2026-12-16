@@ -1,0 +1,219 @@
+// ==========================================
+// 0. 先清空数据库，避免数据重复
+// ==========================================
+MATCH (n) DETACH DELETE n;
+
+// ==========================================
+// 1. 创建人物节点（统一 Person，附加中文角色标签）
+// ==========================================
+// 原有人物（演员）
+CREATE (Alice:Person:演员 {name: '爱丽丝', age: 30}),
+       (Bob:Person:演员 {name: '鲍勃', age: 25}),
+       (Charlie:Person:演员 {name: '查理', age: 35}),
+       (David:Person:演员 {name: '大卫', age: 28}),
+       (Eve:Person:演员 {name: '伊芙', age: 32});
+
+// 导演（同时是 Person，附加导演标签）
+CREATE (Lana:Person:导演 {name: '拉娜·沃卓斯基', birthYear: 1965}),
+       (Nolan:Person:导演:编剧 {name: '克里斯托弗·诺兰', birthYear: 1970});
+
+// 扩充：开心麻花系演员/导演/编剧
+CREATE (ShenTeng:Person:演员 {name: '沈腾', birthYear: 1979}),
+       (MaLi:Person:演员 {name: '马丽', birthYear: 1982}),
+       (ChangYuan:Person:演员 {name: '常远', birthYear: 1981}),
+       (AiLun:Person:演员 {name: '艾伦', birthYear: 1983}),
+       (WeiXiang:Person:演员 {name: '魏翔', birthYear: 1979}),
+       (HuangCaiLun:Person:演员 {name: '黄才伦', birthYear: 1985}),
+       (SongYang:Person:演员:导演:编剧 {name: '宋阳', birthYear: 1980}),
+       (ZhangChiYu:Person:导演:编剧 {name: '张吃鱼', birthYear: 1987}),
+       (YanFei:Person:导演:编剧 {name: '闫非', birthYear: 1983}),
+       (PengDaMo:Person:导演:编剧 {name: '彭大魔', birthYear: 1983});
+
+// ==========================================
+// 2. 创建电影节点
+// ==========================================
+CREATE (Matrix:Movie {title: '黑客帝国', released: 1999, rating: 8.7}),
+       (Inception:Movie {title: '盗梦空间', released: 2010, rating: 8.8}),
+       (Interstellar:Movie {title: '星际穿越', released: 2014, rating: 8.6}),
+       (DarkKnight:Movie {title: '蝙蝠侠：黑暗骑士', released: 2008, rating: 9.0});
+
+// 扩充国产电影
+CREATE (ShyIronFist:Movie {title: '羞羞的铁拳', released: 2017, rating: 6.8}),
+       (GoodbyeMrLoser:Movie {title: '夏洛特烦恼', released: 2015, rating: 7.8}),
+       (HelloMrBillionaire:Movie {title: '西虹市首富', released: 2018, rating: 6.6}),
+       (MoonMan:Movie {title: '独行月球', released: 2022, rating: 6.6});
+
+// ==========================================
+// 3. 创建公司节点
+// ==========================================
+CREATE (Warner:Company {name: '华纳兄弟', founded: 1923}),
+       (Paramount:Company {name: '派拉蒙', founded: 1912}),
+       (Mahua:Company {name: '开心麻花', founded: 2003});
+
+// ==========================================
+// 4. 创建出演关系 ACTED_IN
+// ==========================================
+MATCH (Alice:Person {name: '爱丽丝'}), (Matrix:Movie {title: '黑客帝国'})
+CREATE (Alice)-[:ACTED_IN {roles: ['尼奥']}]->(Matrix);
+
+MATCH (Bob:Person {name: '鲍勃'}), (Inception:Movie {title: '盗梦空间'})
+CREATE (Bob)-[:ACTED_IN {roles: ['柯布']}]->(Inception);
+
+MATCH (Charlie:Person {name: '查理'}), (Interstellar:Movie {title: '星际穿越'})
+CREATE (Charlie)-[:ACTED_IN {roles: ['库珀']}]->(Interstellar);
+
+MATCH (David:Person {name: '大卫'}), (DarkKnight:Movie {title: '蝙蝠侠：黑暗骑士'})
+CREATE (David)-[:ACTED_IN {roles: ['小丑']}]->(DarkKnight);
+
+MATCH (Eve:Person {name: '伊芙'}), (Inception:Movie {title: '盗梦空间'})
+CREATE (Eve)-[:ACTED_IN {roles: ['阿丽雅德妮']}]->(Inception);
+
+// 开心麻花出演关系
+MATCH (ShenTeng:Person {name: '沈腾'}), (ShyIronFist:Movie {title: '羞羞的铁拳'})
+CREATE (ShenTeng)-[:ACTED_IN {roles: ['张茱萸']}]->(ShyIronFist);
+
+MATCH (MaLi:Person {name: '马丽'}), (ShyIronFist:Movie {title: '羞羞的铁拳'})
+CREATE (MaLi)-[:ACTED_IN {roles: ['马小']}]->(ShyIronFist);
+
+MATCH (ChangYuan:Person {name: '常远'}), (ShyIronFist:Movie {title: '羞羞的铁拳'})
+CREATE (ChangYuan)-[:ACTED_IN {roles: ['吴良']}]->(ShyIronFist);
+
+MATCH (AiLun:Person {name: '艾伦'}), (ShyIronFist:Movie {title: '羞羞的铁拳'})
+CREATE (AiLun)-[:ACTED_IN {roles: ['艾迪生']}]->(ShyIronFist);
+
+MATCH (WeiXiang:Person {name: '魏翔'}), (ShyIronFist:Movie {title: '羞羞的铁拳'})
+CREATE (WeiXiang)-[:ACTED_IN {roles: ['裁判']}]->(ShyIronFist);
+
+MATCH (ShenTeng:Person {name: '沈腾'}), (GoodbyeMrLoser:Movie {title: '夏洛特烦恼'})
+CREATE (ShenTeng)-[:ACTED_IN {roles: ['夏洛']}]->(GoodbyeMrLoser);
+
+MATCH (MaLi:Person {name: '马丽'}), (GoodbyeMrLoser:Movie {title: '夏洛特烦恼'})
+CREATE (MaLi)-[:ACTED_IN {roles: ['马冬梅']}]->(GoodbyeMrLoser);
+
+MATCH (ChangYuan:Person {name: '常远'}), (GoodbyeMrLoser:Movie {title: '夏洛特烦恼'})
+CREATE (ChangYuan)-[:ACTED_IN {roles: ['孟特']}]->(GoodbyeMrLoser);
+
+MATCH (AiLun:Person {name: '艾伦'}), (GoodbyeMrLoser:Movie {title: '夏洛特烦恼'})
+CREATE (AiLun)-[:ACTED_IN {roles: ['大春']}]->(GoodbyeMrLoser);
+
+MATCH (ShenTeng:Person {name: '沈腾'}), (HelloMrBillionaire:Movie {title: '西虹市首富'})
+CREATE (ShenTeng)-[:ACTED_IN {roles: ['王多鱼']}]->(HelloMrBillionaire);
+
+MATCH (MaLi:Person {name: '马丽'}), (HelloMrBillionaire:Movie {title: '西虹市首富'})
+CREATE (MaLi)-[:ACTED_IN {roles: ['秋雅']}]->(HelloMrBillionaire);
+
+MATCH (ChangYuan:Person {name: '常远'}), (HelloMrBillionaire:Movie {title: '西虹市首富'})
+CREATE (ChangYuan)-[:ACTED_IN {roles: ['柳建南']}]->(HelloMrBillionaire);
+
+MATCH (ShenTeng:Person {name: '沈腾'}), (MoonMan:Movie {title: '独行月球'})
+CREATE (ShenTeng)-[:ACTED_IN {roles: ['独孤月']}]->(MoonMan);
+
+MATCH (MaLi:Person {name: '马丽'}), (MoonMan:Movie {title: '独行月球'})
+CREATE (MaLi)-[:ACTED_IN {roles: ['马蓝星']}]->(MoonMan);
+
+MATCH (HuangCaiLun:Person {name: '黄才伦'}), (MoonMan:Movie {title: '独行月球'})
+CREATE (HuangCaiLun)-[:ACTED_IN {roles: ['葫芦丝儿']}]->(MoonMan);
+
+// ==========================================
+// 5. 创建导演关系 DIRECTED
+// ==========================================
+MATCH (Lana:Person {name: '拉娜·沃卓斯基'}), (Matrix:Movie {title: '黑客帝国'})
+CREATE (Lana)-[:DIRECTED {year: 1999}]->(Matrix);
+
+MATCH (Nolan:Person {name: '克里斯托弗·诺兰'}),
+      (Inception:Movie {title: '盗梦空间'}),
+      (Interstellar:Movie {title: '星际穿越'}),
+      (DarkKnight:Movie {title: '蝙蝠侠：黑暗骑士'})
+CREATE (Nolan)-[:DIRECTED {year: 2010}]->(Inception),
+       (Nolan)-[:DIRECTED {year: 2014}]->(Interstellar),
+       (Nolan)-[:DIRECTED {year: 2008}]->(DarkKnight);
+
+// 开心麻花导演关系
+MATCH (SongYang:Person {name: '宋阳'}), (ZhangChiYu:Person {name: '张吃鱼'}),
+      (ShyIronFist:Movie {title: '羞羞的铁拳'})
+CREATE (SongYang)-[:DIRECTED {year: 2017}]->(ShyIronFist),
+       (ZhangChiYu)-[:DIRECTED {year: 2017}]->(ShyIronFist);
+
+MATCH (YanFei:Person {name: '闫非'}), (PengDaMo:Person {name: '彭大魔'}),
+      (GoodbyeMrLoser:Movie {title: '夏洛特烦恼'}),
+      (HelloMrBillionaire:Movie {title: '西虹市首富'})
+CREATE (YanFei)-[:DIRECTED {year: 2015}]->(GoodbyeMrLoser),
+       (PengDaMo)-[:DIRECTED {year: 2015}]->(GoodbyeMrLoser),
+       (YanFei)-[:DIRECTED {year: 2018}]->(HelloMrBillionaire),
+       (PengDaMo)-[:DIRECTED {year: 2018}]->(HelloMrBillionaire);
+
+MATCH (ZhangChiYu:Person {name: '张吃鱼'}), (MoonMan:Movie {title: '独行月球'})
+CREATE (ZhangChiYu)-[:DIRECTED {year: 2022}]->(MoonMan);
+
+// ==========================================
+// 6. 创建编剧关系 WROTE（扩充：体现编剧标签）
+// ==========================================
+MATCH (Nolan:Person {name: '克里斯托弗·诺兰'}), (Inception:Movie {title: '盗梦空间'})
+CREATE (Nolan)-[:WROTE]->(Inception);
+
+MATCH (YanFei:Person {name: '闫非'}), (PengDaMo:Person {name: '彭大魔'}),
+      (GoodbyeMrLoser:Movie {title: '夏洛特烦恼'})
+CREATE (YanFei)-[:WROTE]->(GoodbyeMrLoser),
+       (PengDaMo)-[:WROTE]->(GoodbyeMrLoser);
+
+// ==========================================
+// 7. 创建制作关系 PRODUCED_BY
+// ==========================================
+MATCH (Matrix:Movie {title: '黑客帝国'}), (Warner:Company {name: '华纳兄弟'})
+CREATE (Matrix)-[:PRODUCED_BY]->(Warner);
+
+MATCH (Inception:Movie {title: '盗梦空间'}), (Warner:Company {name: '华纳兄弟'})
+CREATE (Inception)-[:PRODUCED_BY]->(Warner);
+
+MATCH (Interstellar:Movie {title: '星际穿越'}), (Paramount:Company {name: '派拉蒙'})
+CREATE (Interstellar)-[:PRODUCED_BY]->(Paramount);
+
+MATCH (DarkKnight:Movie {title: '蝙蝠侠：黑暗骑士'}), (Warner:Company {name: '华纳兄弟'})
+CREATE (DarkKnight)-[:PRODUCED_BY]->(Warner);
+
+MATCH (ShyIronFist:Movie {title: '羞羞的铁拳'}), (Mahua:Company {name: '开心麻花'})
+CREATE (ShyIronFist)-[:PRODUCED_BY]->(Mahua);
+
+MATCH (GoodbyeMrLoser:Movie {title: '夏洛特烦恼'}), (Mahua:Company {name: '开心麻花'})
+CREATE (GoodbyeMrLoser)-[:PRODUCED_BY]->(Mahua);
+
+MATCH (HelloMrBillionaire:Movie {title: '西虹市首富'}), (Mahua:Company {name: '开心麻花'})
+CREATE (HelloMrBillionaire)-[:PRODUCED_BY]->(Mahua);
+
+MATCH (MoonMan:Movie {title: '独行月球'}), (Mahua:Company {name: '开心麻花'})
+CREATE (MoonMan)-[:PRODUCED_BY]->(Mahua);
+
+// ==========================================
+// 8. 综合查询验证
+// ==========================================
+
+// 8.1 全量画布（看全部节点和箭头）
+MATCH (a)-[r]->(b) RETURN a, r, b;
+
+// 8.2 评分最高导演及作品
+MATCH (d:Person:导演)-[:DIRECTED]->(m:Movie)
+RETURN d.name AS `导演`,
+       collect(m.title) AS `作品`,
+       avg(m.rating) AS `平均评分`,
+       max(m.rating) AS `最高评分`
+ORDER BY avg(m.rating) DESC;
+
+// 8.3 每家公司制作电影平均分
+MATCH (c:Company)<-[:PRODUCED_BY]-(m:Movie)
+RETURN c.name AS `公司`,
+       count(m) AS `电影数量`,
+       avg(m.rating) AS `平均评分`
+ORDER BY avg(m.rating) DESC;
+
+// 8.4 演员合作关系
+MATCH (p1:Person)-[:ACTED_IN]->(m:Movie)<-[:ACTED_IN]-(p2:Person)
+WHERE p1.name < p2.name
+RETURN p1.name AS `演员 1`, p2.name AS `演员 2`, m.title AS `合作电影`;
+
+// 8.5 导演作品数与平均分
+MATCH (d:Person:导演)-[:DIRECTED]->(m:Movie)
+WITH d, count(m) AS movieCount, avg(m.rating) AS avgRating
+RETURN d.name AS `导演`,
+       movieCount AS `作品数`,
+       round(avgRating * 10) / 10.0 AS `平均评分`
+ORDER BY movieCount DESC, avgRating DESC;
