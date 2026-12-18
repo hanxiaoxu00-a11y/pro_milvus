@@ -13,7 +13,7 @@ project_root = Path(__file__).parent.parent.parent  # 从 milvus操作 往上三
 sys.path.insert(0, str(project_root))
 
 from pymilvus import MilvusClient
-from rag_examples.milvus_config import MILVUS_URI
+from RAG_01.milvus_config import MILVUS_URI
 
 
 def demo_database_operations():
@@ -32,7 +32,7 @@ def demo_database_operations():
     Milvus Lite 不支持多数据库功能。
     """
     from pymilvus import MilvusClient
-    from rag_examples.milvus_config import MILVUS_URI, MILVUS_DB_NAME
+    from RAG_01.milvus_config import MILVUS_URI, MILVUS_DB_NAME
 
     DEMO_DB = "ai1015"  # 演示用的临时数据库名
 

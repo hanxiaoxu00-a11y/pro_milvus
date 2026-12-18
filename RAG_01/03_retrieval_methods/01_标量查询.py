@@ -17,7 +17,7 @@ import random
 import time
 from dotenv import load_dotenv
 from pymilvus import MilvusClient, FieldSchema, CollectionSchema, DataType
-from rag_examples.milvus_config import MILVUS_URI, MILVUS_DB_NAME, DEFAULT_DIMENSION
+from RAG_01.milvus_config import MILVUS_URI, MILVUS_DB_NAME, DEFAULT_DIMENSION
 
 load_dotenv()
 

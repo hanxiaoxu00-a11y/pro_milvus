@@ -20,7 +20,7 @@ sys.path.insert(0, str(project_root))
 
 from pymilvus import MilvusClient, FieldSchema, CollectionSchema, DataType
 from pymilvus.milvus_client import IndexParams
-from rag_examples.milvus_config import MILVUS_URI, DEFAULT_DIMENSION, DEFAULT_METRIC_TYPE
+from RAG_01.milvus_config import MILVUS_URI, DEFAULT_DIMENSION, DEFAULT_METRIC_TYPE
 
 
 def create_table1():

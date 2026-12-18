@@ -33,7 +33,7 @@ import sys
 import math
 import jieba
 from dotenv import load_dotenv
-from rag_examples.milvus_config import MILVUS_URI, MILVUS_DB_NAME
+from RAG_01.milvus_config import MILVUS_URI, MILVUS_DB_NAME
 from pymilvus import MilvusClient
 
 # Windows 控制台编码

@@ -1,6 +1,6 @@
 
 from pymilvus import MilvusClient,DataType,FieldSchema,CollectionSchema
-from rag_examples.milvus_config import MILVUS_URI, DEFAULT_DIMENSION, DEFAULT_METRIC_TYPE
+from 01_RAG.milvus_config import MILVUS_URI, DEFAULT_DIMENSION, DEFAULT_METRIC_TYPE
 
 # -----------------配置------------------
 COLLECTION_NAME = "sanguo_chunks"

@@ -18,7 +18,7 @@ import random
 from dotenv import load_dotenv
 load_dotenv()
 
-from rag_examples.milvus_config import MILVUS_URI, DEFAULT_DIMENSION
+from RAG_01.milvus_config import MILVUS_URI, DEFAULT_DIMENSION
 from pymilvus import (
     MilvusClient, DataType, Function, FunctionType,
     AnnSearchRequest,

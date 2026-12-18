@@ -12,7 +12,7 @@
 
 import random
 from pymilvus import MilvusClient
-from rag_examples.milvus_config import MILVUS_URI, MILVUS_DB_NAME, DEFAULT_DIMENSION
+from RAG_01.milvus_config import MILVUS_URI, MILVUS_DB_NAME, DEFAULT_DIMENSION
 
 
 def prepare_test_data():

@@ -24,7 +24,7 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
-from rag_examples.milvus_config import MILVUS_URI
+from RAG_01.milvus_config import MILVUS_URI
 
 
 

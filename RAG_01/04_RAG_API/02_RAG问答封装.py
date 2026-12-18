@@ -36,7 +36,7 @@ import sys
 from dotenv import load_dotenv
 load_dotenv(override=True)
 
-from rag_examples.milvus_config import MILVUS_URI, DEFAULT_DIMENSION
+from RAG_01.milvus_config import MILVUS_URI, DEFAULT_DIMENSION
 
 # 确保能导入同目录下的 rag_retrieval_api（两个文件属于同一教学模块）
 _current_dir = os.path.dirname(os.path.abspath(__file__))
