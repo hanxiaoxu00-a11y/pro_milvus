@@ -11,7 +11,10 @@
 import sys
 import io
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace', line_buffering=True)
+from pathlib import Path
 
+# 向上两级：03_prompt -> langchain_04 -> pro_milvus（项目根目录）
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 """
 为什么需要 JSON 输出？
@@ -133,7 +136,7 @@ JSON:""")
 if __name__ == '__main__':
     print("\n>>> 04_output_parser/json_parser — JsonOutputParser\n")
 
-    # using_json_parser()
+    using_json_parser()
     product_review_analysis()
 
     # 接下来学习: pydantic_parser.py（强类型解析）

@@ -10,8 +10,11 @@
 
 import sys
 import io
+from pathlib import Path
 
-from langchain_classic.chains.question_answering.map_rerank_prompt import output_parser
+# 向上两级：03_prompt -> langchain_04 -> pro_milvus（项目根目录）
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+# from langchain_classic.chains.question_answering.map_rerank_prompt import output_parser
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace', line_buffering=True)
 
@@ -111,7 +114,7 @@ def pipeline_with_batch():
 if __name__ == '__main__':
     print("\n>>> 04_output_parser/string_parser — StrOutputParser\n")
 
-    # compare_with_without_parser()
+    compare_with_without_parser()
     pipeline_with_batch()
 
     # 接下来学习: json_parser.py（JSON 结构化输出）

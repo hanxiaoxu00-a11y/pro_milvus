@@ -11,7 +11,10 @@
 import sys
 import io
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace', line_buffering=True)
+from pathlib import Path
 
+# 向上两级：03_prompt -> langchain_04 -> pro_milvus（项目根目录）
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 """
 JsonOutputParser vs PydanticOutputParser:
@@ -154,7 +157,7 @@ JSON:""")
 if __name__ == '__main__':
     print("\n>>> 04_output_parser/pydantic_parser — PydanticOutputParser\n")
 
-    # pydantic_output_parser_basic()
+    pydantic_output_parser_basic()
     complex_nested_model()
 
     # 接下来学习: 05_memory/conversation_memory.py（对话记忆）
