@@ -21,7 +21,7 @@ if __name__ == '__main__':
     else:
         setattr(hongyu, "height", 175)
         print(f"鸿宇没有身高属性, 新设定了身高{hongyu.height}")
-    # print(hongyu.heigth)
+    print(hongyu.height)
 
 
     hongyu.study("python")
@@ -32,3 +32,10 @@ if __name__ == '__main__':
 
     n = getattr(hongyu, "name")   # 等同于 hongyu.name
     print(n)
+
+
+#     函数	                        作用	等价写法
+# getattr(obj, "name")	        获取属性	obj.name
+# setattr(obj, "name", value)	设置属性	obj.name = value
+# hasattr(obj, "name")	        判断属性是否存在	尝试 getattr 是否抛异常
+# delattr(obj, "name")	        删除属性	del obj.name
