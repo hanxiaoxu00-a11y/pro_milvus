@@ -1,0 +1,37 @@
+# - getattr(obj, name, default)：获取属性的值，属性不存在时可以返回默认值；不提供默认值则抛出 AttributeError。
+# - setattr(obj, name, value)：设置或修改对象属性。
+# - hasattr(obj, name)：判断对象是否存在指定属性，返回 True 或 False。
+# - delattr(obj, name)：删除对象的指定属性。
+
+class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def study(self):
+        print("study.....")
+
+def add(a, b):
+    print(a + b)
+
+
+if __name__ == '__main__':
+    ou = Student("ou", 18)
+    print(ou.name)
+    if hasattr(ou, "score"):
+        print(ou.score)
+    else:
+        print("没有score属性, 设置一个score")
+        setattr(ou, "score", 100)
+
+    if hasattr(ou, "score"):
+        print(getattr(ou, "score"))
+
+    if hasattr(ou, "study"):
+        print("有study_方法")
+        ou.study()
+
+
+    a = add
+    a(1, 2)
+
